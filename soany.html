@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Grammar Practice with Explanations</title>
+    <style>
+        :root { --primary: #1877f2; --success: #42b72a; --error: #fa3e3e; --bg: #f0f2f5; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .quiz-card { background: white; width: 100%; max-width: 600px; margin-bottom: 20px; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .question { font-size: 1.1rem; font-weight: bold; margin-bottom: 15px; color: #1c1e21; line-height: 1.4; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .btn { padding: 12px 15px; border: 2px solid #e4e6eb; border-radius: 8px; background: #fff; cursor: pointer; text-align: left; font-size: 1rem; transition: all 0.2s; }
+        .btn:hover:not(:disabled) { background: #f2f3f5; border-color: #ccd0d5; }
+        .correct { background: #e7f3ff !important; border-color: var(--primary) !important; color: var(--primary); font-weight: bold; }
+        .wrong { background: #ffebe9 !important; border-color: var(--error) !important; color: var(--error); }
+        .explanation { margin-top: 15px; padding: 15px; background: #f0f9eb; border-left: 4px solid var(--success); border-radius: 4px; display: none; font-size: 0.95rem; line-height: 1.5; color: #2e7d32; }
+        #summary { margin-top: 20px; text-align: center; display: none; background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 600px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .copy-btn { background: var(--success); color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; margin-top: 15px; }
+        .copy-btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<h1 style="color: var(--primary); text-align: center;">IELTS GRAMMAR: QUANTIFIERS</h1>
+<p style="color: #606770; margin-bottom: 30px;">Choose the best answer and read the explanation.</p>
+
+<div id="quiz-container"></div>
+
+<div id="summary">
+    <h2>🎉 Quiz Completed!</h2>
+    <p id="score-text" style="font-size: 1.2rem; font-weight: bold;"></p>
+    <button class="copy-btn" onclick="copyResult()">Copy Results to Send Teacher</button>
+</div>
+
+<script>
+    const data = [
+        { 
+            q: "1. Peter never feels lonely. He has got ________ friends.", 
+            ans: "many", 
+            opts: ["much", "so much", "many", "a great deal of"],
+            explain: "<b>Dịch:</b> Peter không bao giờ cảm thấy cô đơn. Anh ấy có nhiều bạn bè.<br><b>Giải thích:</b> 'Friends' là danh từ đếm được số nhiều, nên ta dùng 'many'. 'Much' và 'A great deal of' chỉ dùng cho danh từ không đếm được."
+        },
+        { 
+            q: "2. Mr. Pike lived with her three ________ in the countryside.", 
+            ans: "children", 
+            opts: ["child", "childs", "children", "childrens"],
+            explain: "<b>Dịch:</b> Ông Pike sống với 3 đứa con ở nông thôn.<br><b>Giải thích:</b> 'Children' là dạng số nhiều bất quy tắc của 'child'. Không bao giờ thêm 's' vào sau 'children'."
+        },
+        { 
+            q: "3. My mother needs ________ milk to make a cake.", 
+            ans: "some", 
+            opts: ["a", "some", "any", "many"],
+            explain: "<b>Dịch:</b> Mẹ tôi cần một ít sữa để làm bánh.<br><b>Giải thích:</b> 'Milk' là danh từ không đếm được. Trong câu khẳng định, ta dùng 'some'. 'A' và 'many' chỉ dùng cho danh từ đếm được."
+        },
+        { 
+            q: "4. How ________ apples are there in the basket?", 
+            ans: "many", 
+            opts: ["many", "much", "some", "any"],
+            explain: "<b>Dịch:</b> Có bao nhiêu quả táo trong giỏ?<br><b>Giải thích:</b> Dùng cấu trúc 'How many + danh từ đếm được số nhiều' (apples) để hỏi về số lượng."
+        },
+        { 
+            q: "5. I would like to buy ________ ?", 
+            ans: "a pair of shoes", 
+            opts: ["a shoes", "a pair of shoes", "the number of shoes", "a little shoes"],
+            explain: "<b>Dịch:</b> Tôi muốn mua một đôi giày.<br><b>Giải thích:</b> 'Shoes' luôn đi theo cặp, nên dùng cụm 'a pair of'. 'A shoes' là sai vì 'a' không đi với danh từ số nhiều."
+        },
+        { 
+            q: "6. Let's have a break. Would you like to have ________ coffee?", 
+            ans: "some", 
+            opts: ["any", "many", "little", "some"],
+            explain: "<b>Dịch:</b> Nghỉ giải lao nhé. Bạn có muốn uống chút cà phê không?<br><b>Giải thích:</b> Mặc dù là câu hỏi, nhưng với lời mời lịch sự 'Would you like...', ta dùng 'some' thay vì 'any'."
+        },
+        { 
+            q: "7. Look! There are ________ left over there.", 
+            ans: "a few seats", 
+            opts: ["a little", "much seats", "many seat", "a few seats"],
+            explain: "<b>Dịch:</b> Nhìn kìa! Có một vài chỗ ngồi còn lại ở đằng kia.<br><b>Giải thích:</b> 'Seats' là danh từ đếm được số nhiều, nên dùng 'a few'. 'A little' và 'much' chỉ dùng cho danh từ không đếm được."
+        },
+        { 
+            q: "8. ________ necessary.", 
+            ans: "All the information is", 
+            opts: ["A lot of the information are", "Some informations are", "All the information is", "Many of the informations are"],
+            explain: "<b>Dịch:</b> Tất cả thông tin đều cần thiết.<br><b>Giải thích:</b> 'Information' là danh từ không đếm được, không có dạng số nhiều (informations) và luôn đi với động từ số ít (is)."
+        },
+        { 
+            q: "9. He was not offered the job because he knew ________ about Information Technology.", 
+            ans: "little", 
+            opts: ["a little", "little", "many", "a few"],
+            explain: "<b>Dịch:</b> Anh ấy không được nhận việc vì anh ấy biết quá ít về công nghệ thông tin.<br><b>Giải thích:</b> 'Little' dùng cho danh từ không đếm được và mang nghĩa tiêu cực (hầu như không có, không đủ để làm gì)."
+        },
+        { 
+            q: "10. She keeps ________ in the cupboard.", 
+            ans: "all rice", 
+            opts: ["all rice", "a lot of rices", "several rice", "many rice"],
+            explain: "<b>Dịch:</b> Cô ấy cất tất cả gạo trong tủ.<br><b>Giải thích:</b> 'Rice' là danh từ không đếm được, nên không thêm 's'. 'Many' và 'several' chỉ đi với danh từ đếm được."
+        }
+    ];
+
+    let score = 0;
+    let finished = 0;
+
+    function render() {
+        const container = document.getElementById('quiz-container');
+        data.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.innerHTML = `
+                <div class="question">${item.q}</div>
+                <div class="options" id="opt-box-${idx}"></div>
+                <div class="explanation" id="exp-${idx}">${item.explain}</div>
+            `;
+            
+            const optBox = card.querySelector('.options');
+            item.opts.forEach(o => {
+                const b = document.createElement('button');
+                b.className = 'btn';
+                b.innerText = o;
+                b.onclick = function() {
+                    const parent = document.getElementById(`opt-box-${idx}`);
+                    if (parent.dataset.answered) return;
+                    
+                    parent.dataset.answered = "true";
+                    finished++;
+                    
+                    const buttons = parent.querySelectorAll('.btn');
+                    buttons.forEach(btn => btn.disabled = true);
+
+                    if(o === item.ans) {
+                        this.classList.add('correct');
+                        score++;
+                    } else {
+                        this.classList.add('wrong');
+                        buttons.forEach(btn => {
+                            if(btn.innerText === item.ans) btn.classList.add('correct');
+                        });
+                    }
+
+                    document.getElementById(`exp-${idx}`).style.display = 'block';
+
+                    if(finished === data.length) {
+                        setTimeout(() => {
+                            document.getElementById('summary').style.display = 'block';
+                            document.getElementById('score-text').innerText = `Your Score: ${score}/${data.length}`;
+                            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                        }, 500);
+                    }
+                };
+                optBox.appendChild(b);
+            });
+            container.appendChild(card);
+        });
+    }
+
+    function copyResult() {
+        const text = `Teacher, I have finished the IELTS Grammar Quiz. My total score is: ${score}/${data.length}.`;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Results copied! Please paste and send it to your teacher via Zalo/Messenger.");
+        });
+    }
+
+    render();
+</script>
+</body>
+</html>
